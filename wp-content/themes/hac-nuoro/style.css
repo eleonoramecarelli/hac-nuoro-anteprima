@@ -1,0 +1,683 @@
+/*
+Theme Name: HAC Nuoro
+Theme URI: https://example.org/hac-nuoro
+Author: HAC Nuoro
+Description: Tema a blocchi per il sito della H.A.C. Nuoro (pallamano). Colori sociali verde e blu notte, home con prossima partita e ultimi risultati da SportsPress.
+Version: 1.0.7
+Requires at least: 6.5
+Tested up to: 6.8
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: hac-nuoro
+*/
+
+/* Stili aggiuntivi: la maggior parte dello stile è in theme.json */
+
+.hac-btn a,
+a.hac-btn {
+	text-decoration: none;
+}
+
+.hac-card-shadow {
+	box-shadow: 0 10px 30px rgba(14, 17, 15, 0.10);
+}
+
+.hac-overlap {
+	position: relative;
+	margin-top: -40px !important;
+	z-index: 2;
+}
+
+/* Riquadri partite (shortcode del tema) */
+.hac-match {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	align-items: center;
+	gap: 16px;
+	color: inherit;
+	text-decoration: none;
+}
+.hac-match:hover {
+	color: inherit;
+}
+/* Ignora eventuali a capo o paragrafi vuoti inseriti da WordPress */
+.hac-match > br,
+.hac-match > p {
+	display: none;
+}
+.hac-match__team--casa {
+	grid-column: 1;
+	grid-row: 1;
+}
+.hac-match__vs {
+	grid-column: 2;
+	grid-row: 1;
+}
+.hac-match__team--ospite {
+	grid-column: 3;
+	grid-row: 1;
+}
+.hac-match__team br,
+.hac-match__team p:empty {
+	display: none;
+}
+.hac-match__team p {
+	margin: 0;
+}
+.hac-match__team {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	text-align: center;
+	font-family: var(--wp--preset--font-family--barlow-condensed);
+	font-weight: 700;
+	font-size: 1.375rem;
+	line-height: 1.1;
+}
+.hac-match__team img,
+.hac-match__logo-vuoto {
+	width: 72px;
+	height: 72px;
+	object-fit: contain;
+}
+.hac-match__logo-vuoto {
+	border-radius: 50%;
+	background: #E3E6E2;
+}
+.hac-match__vs {
+	text-align: center;
+	font-family: var(--wp--preset--font-family--barlow-condensed);
+	font-weight: 800;
+	font-size: 2.75rem;
+	color: #8A938C;
+}
+.hac-match__info {
+	font-size: 0.95rem;
+	color: var(--wp--preset--color--grigio-testo);
+	margin: 0 0 18px;
+}
+.hac-risultati {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.hac-risultati > li {
+	border-bottom: 1px solid var(--wp--preset--color--blu-medio);
+}
+.hac-risultati > li:last-child {
+	border-bottom: 0;
+}
+.hac-risultato {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 12px 0;
+	color: inherit !important;
+	text-decoration: none;
+}
+.hac-risultato br,
+.hac-risultato p:empty {
+	display: none;
+}
+.hac-risultato__data {
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: #B9C2BC;
+}
+.hac-risultato__riga {
+	display: grid;
+	grid-template-columns: 28px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 10px;
+	font-size: 0.95rem;
+	line-height: 1.2;
+	color: #D3DAD5;
+}
+.hac-risultato__riga img,
+.hac-risultato__riga .hac-match__logo-vuoto {
+	width: 28px;
+	height: 28px;
+	object-fit: contain;
+}
+.hac-risultato__riga .hac-match__logo-vuoto {
+	display: block;
+	background: var(--wp--preset--color--blu-medio);
+}
+.hac-risultato__nome {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.hac-risultato__reti {
+	font-family: var(--wp--preset--font-family--barlow-condensed);
+	font-weight: 700;
+	font-size: 1.25rem;
+	min-width: 2ch;
+	text-align: right;
+}
+.hac-risultato__riga.is-vincente {
+	color: #FFFFFF;
+	font-weight: 600;
+}
+.hac-risultato:hover .hac-risultato__nome {
+	text-decoration: underline;
+}
+.hac-vuoto {
+	color: inherit;
+	opacity: 0.75;
+	margin: 0;
+}
+
+/* Schede atlete (shortcode [hac_atlete]) */
+.hac-atlete {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 20px;
+}
+.hac-atleta {
+	display: flex;
+	flex-direction: column;
+	background: var(--wp--preset--color--blu-notte);
+	color: #FFFFFF;
+	border-radius: 8px;
+	overflow: hidden;
+	text-decoration: none;
+}
+.hac-atleta:hover {
+	color: #FFFFFF;
+}
+.hac-atleta__foto {
+	position: relative;
+	display: block;
+	height: 280px;
+	background: linear-gradient(180deg, var(--wp--preset--color--blu-medio) 0%, var(--wp--preset--color--blu-notte) 100%);
+}
+.hac-atleta__foto img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+.hac-atleta__numero {
+	position: absolute;
+	top: 12px;
+	right: 16px;
+	font-family: var(--wp--preset--font-family--barlow-condensed);
+	font-weight: 800;
+	font-size: 3.5rem;
+	line-height: 1;
+	color: var(--wp--preset--color--verde-chiaro);
+	text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+.hac-atleta__testo {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 16px 18px 20px;
+	border-top: 4px solid var(--wp--preset--color--verde);
+}
+.hac-atleta__nome {
+	font-family: var(--wp--preset--font-family--barlow-condensed);
+	font-weight: 700;
+	font-size: 1.5rem;
+	text-transform: uppercase;
+	line-height: 1.1;
+}
+.hac-atleta__ruolo {
+	font-size: 0.9rem;
+	color: #B9C2BC;
+}
+
+/* Tabelle SportsPress con i colori del club */
+.sp-template table thead th,
+.sp-data-table thead th {
+	background: var(--wp--preset--color--blu-notte) !important;
+	color: #FFFFFF !important;
+	font-family: var(--wp--preset--font-family--barlow-condensed);
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+.sp-data-table tbody tr:nth-child(odd) {
+	background: var(--wp--preset--color--grigio-chiaro);
+}
+.sp-data-table .sp-highlight,
+.sp-data-table tr.highlighted {
+	background: #DDF3E4 !important;
+}
+.sp-template h4.sp-table-caption {
+	font-family: var(--wp--preset--font-family--barlow-condensed);
+	font-weight: 800;
+	text-transform: uppercase;
+	font-size: 1.75rem;
+}
+
+@media (max-width: 600px) {
+	.hac-match__vs {
+		font-size: 1.75rem;
+	}
+	.hac-match__team {
+		font-size: 1.1rem;
+	}
+}
+
+/* Schede news: niente spaziatura automatica dei gruppi colorati */
+.wp-block-post-template .wp-block-group.has-background {
+	padding: 0;
+	overflow: hidden;
+}
+
+/* Stemma grande più contenuto su smartphone */
+.hac-stemma-hero img {
+	filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.35));
+}
+@media (max-width: 781px) {
+	.hac-stemma-hero {
+		display: none;
+	}
+}
+
+@media (max-width: 600px) {
+	.hac-atlete {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+	.hac-atleta__foto {
+		height: 190px;
+	}
+	.hac-atleta__numero {
+		font-size: 2.5rem;
+	}
+	.hac-atleta__nome {
+		font-size: 1.15rem;
+	}
+	.hac-atleta__testo {
+		padding: 12px 12px 14px;
+	}
+}
+
+/* Calendario completo (shortcode [hac_calendario]) */
+.hac-calendario {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.hac-cal-riga {
+	display: grid;
+	grid-template-columns: 150px minmax(0, 1fr) 90px minmax(0, 1fr);
+	align-items: center;
+	gap: 14px;
+	padding: 14px 18px;
+	background: var(--wp--preset--color--bianco);
+	border-radius: 8px;
+	color: var(--wp--preset--color--testo) !important;
+	text-decoration: none;
+}
+.hac-cal-riga br,
+.hac-cal-riga p:empty {
+	display: none;
+}
+.hac-cal-riga:hover {
+	box-shadow: 0 6px 20px rgba(14, 17, 15, 0.10);
+}
+.hac-cal-data {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	font-size: 0.85rem;
+	color: var(--wp--preset--color--grigio-testo);
+}
+.hac-cal-giorno {
+	font-weight: 600;
+	color: var(--wp--preset--color--testo);
+	text-transform: capitalize;
+}
+.hac-cal-squadra {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-family: var(--wp--preset--font-family--barlow-condensed);
+	font-weight: 700;
+	font-size: 1.15rem;
+	min-width: 0;
+}
+.hac-cal-squadra--casa {
+	justify-content: flex-end;
+	text-align: right;
+}
+.hac-cal-squadra img,
+.hac-cal-squadra .hac-match__logo-vuoto {
+	width: 36px;
+	height: 36px;
+	object-fit: contain;
+	flex: none;
+}
+.hac-cal-squadra .hac-match__logo-vuoto {
+	display: block;
+}
+.hac-cal-nome {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.hac-cal-centro {
+	text-align: center;
+	font-family: var(--wp--preset--font-family--barlow-condensed);
+	font-weight: 800;
+	font-size: 1.35rem;
+	color: var(--wp--preset--color--grigio-testo);
+}
+.hac-cal-riga.is-giocata .hac-cal-centro {
+	color: var(--wp--preset--color--blu-notte);
+}
+@media (max-width: 700px) {
+	.hac-cal-riga {
+		grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+		gap: 8px;
+		padding: 12px;
+	}
+	.hac-cal-data {
+		grid-column: 1 / -1;
+		flex-direction: row;
+		gap: 8px;
+	}
+	.hac-cal-squadra {
+		font-size: 1rem;
+		gap: 6px;
+	}
+	.hac-cal-squadra img,
+	.hac-cal-squadra .hac-match__logo-vuoto {
+		width: 28px;
+		height: 28px;
+	}
+}
+
+/* -------------------------------------------------------------------------
+ * Banner cookie e riquadro Facebook
+ * ---------------------------------------------------------------------- */
+.hac-cookie {
+	position: fixed;
+	left: 16px;
+	right: 16px;
+	bottom: 16px;
+	z-index: 9999;
+	max-width: 720px;
+	margin: 0 auto;
+	padding: 24px 56px 24px 24px;
+	background: var(--wp--preset--color--blu-notte);
+	color: var(--wp--preset--color--bianco);
+	border-radius: 8px;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+	font-size: 1rem;
+	line-height: 1.5;
+}
+.hac-cookie[hidden] {
+	display: none;
+}
+.hac-cookie__titolo {
+	margin: 0 0 8px;
+	font-family: var(--wp--preset--font-family--barlow-condensed);
+	font-weight: 700;
+	font-size: 1.5rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+.hac-cookie__testo {
+	margin: 0 0 18px;
+}
+.hac-cookie a {
+	color: var(--wp--preset--color--verde-chiaro);
+}
+.hac-cookie__pulsanti {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+.hac-cookie__pulsante,
+.hac-facebook__mostra {
+	min-width: 140px;
+	padding: 12px 24px;
+	border: 2px solid var(--wp--preset--color--bianco);
+	border-radius: 4px;
+	background: transparent;
+	color: var(--wp--preset--color--bianco);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+.hac-cookie__pulsante:hover,
+.hac-cookie__pulsante:focus-visible {
+	background: var(--wp--preset--color--bianco);
+	color: var(--wp--preset--color--blu-notte);
+}
+.hac-cookie__chiudi {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	width: 44px;
+	height: 44px;
+	border: 2px solid var(--wp--preset--color--bianco);
+	border-radius: 4px;
+	background: transparent;
+	color: var(--wp--preset--color--bianco);
+	font-size: 1.6rem;
+	line-height: 1;
+	cursor: pointer;
+}
+.hac-cookie__chiudi:hover,
+.hac-cookie__chiudi:focus-visible {
+	background: var(--wp--preset--color--bianco);
+	color: var(--wp--preset--color--blu-notte);
+}
+.hac-cookie button:focus-visible,
+.hac-facebook button:focus-visible {
+	outline: 3px solid var(--wp--preset--color--verde-chiaro);
+	outline-offset: 2px;
+}
+
+.hac-facebook {
+	width: 100%;
+	max-width: 500px;
+	margin: 0 auto;
+}
+.hac-facebook__segnaposto {
+	min-height: min(var(--hac-fb-altezza, 600px), 420px);
+	padding: 32px 28px;
+	border-radius: 8px;
+	background: var(--wp--preset--color--blu-notte);
+	color: var(--wp--preset--color--bianco);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 14px;
+}
+.hac-facebook.is-caricato .hac-facebook__segnaposto {
+	display: none;
+}
+.hac-facebook__titolo {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--barlow-condensed);
+	font-weight: 700;
+	font-size: 1.6rem;
+	text-transform: uppercase;
+}
+.hac-facebook__testo {
+	margin: 0;
+	font-size: 0.95rem;
+	line-height: 1.5;
+}
+.hac-facebook__segnaposto a {
+	color: var(--wp--preset--color--verde-chiaro);
+}
+.hac-facebook__mostra {
+	align-self: flex-start;
+	background: var(--wp--preset--color--verde);
+	border-color: var(--wp--preset--color--verde);
+}
+.hac-facebook__mostra:hover {
+	background: var(--wp--preset--color--verde-scuro);
+	border-color: var(--wp--preset--color--verde-scuro);
+}
+.hac-facebook__link {
+	margin: 0;
+	font-weight: 600;
+}
+.hac-facebook iframe {
+	display: block;
+	margin: 0 auto;
+	max-width: 100%;
+	border-radius: 8px;
+	background: var(--wp--preset--color--bianco);
+}
+
+.hac-instagram__segnaposto {
+	max-width: 640px;
+}
+.hac-instagram.is-caricato .hac-instagram__segnaposto {
+	display: none;
+}
+
+.hac-ig-griglia {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 326px), 1fr));
+	gap: 24px;
+	align-items: start;
+}
+.hac-ig-post iframe {
+	display: block;
+	width: 100%;
+	border: 1px solid #dbdbdb;
+	border-radius: 8px;
+	background: var(--wp--preset--color--bianco);
+}
+
+/* -------------------------------------------------------------------------
+ * Timeline «La nostra storia»
+ * ---------------------------------------------------------------------- */
+.hac-timeline {
+	position: relative;
+	list-style: none;
+	margin: 56px auto;
+	padding: 0;
+	max-width: 1100px;
+}
+.hac-timeline::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: 4px;
+	margin-left: -2px;
+	background: var(--wp--preset--color--verde);
+	border-radius: 2px;
+}
+.hac-tappa {
+	position: relative;
+	width: 50%;
+	margin: 0 0 48px;
+	padding: 0 48px;
+	box-sizing: border-box;
+}
+.hac-tappa--sinistra {
+	left: 0;
+	text-align: right;
+}
+.hac-tappa--destra {
+	left: 50%;
+}
+.hac-tappa__anno {
+	position: absolute;
+	top: 0;
+	z-index: 1;
+	min-width: 72px;
+	padding: 6px 12px;
+	border-radius: 999px;
+	background: var(--wp--preset--color--blu-notte);
+	color: var(--wp--preset--color--bianco);
+	font-family: var(--wp--preset--font-family--barlow-condensed);
+	font-weight: 800;
+	font-size: 1.35rem;
+	line-height: 1.2;
+	text-align: center;
+	box-sizing: border-box;
+}
+.hac-tappa--sinistra .hac-tappa__anno {
+	right: -36px;
+}
+.hac-tappa--destra .hac-tappa__anno {
+	left: -36px;
+}
+.hac-tappa__scheda {
+	margin-top: 44px;
+	padding: 24px 28px;
+	border-radius: 8px;
+	background: var(--wp--preset--color--bianco);
+	border-top: 4px solid var(--wp--preset--color--verde);
+	box-shadow: 0 4px 18px rgba(17, 20, 17, 0.08);
+	text-align: left;
+}
+.hac-tappa__immagine {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-bottom: 16px;
+	border-radius: 6px;
+}
+.hac-tappa__data {
+	margin: 0 0 4px;
+	color: var(--wp--preset--color--verde);
+	font-weight: 600;
+	font-size: 0.85rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.hac-tappa__titolo {
+	margin: 0 0 10px;
+	font-size: 1.6rem;
+}
+.hac-tappa__testo p {
+	margin: 0 0 10px;
+	line-height: 1.6;
+}
+.hac-tappa__testo p:last-child {
+	margin-bottom: 0;
+}
+
+/* Animazione: le tappe compaiono scorrendo la pagina */
+.hac-timeline-animata .hac-tappa {
+	opacity: 0;
+	transform: translateY(32px);
+	transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.hac-timeline-animata .hac-tappa.is-visibile {
+	opacity: 1;
+	transform: none;
+}
+
+/* Smartphone e tablet: una sola colonna con la linea a sinistra */
+@media (max-width: 781px) {
+	.hac-timeline::before {
+		left: 20px;
+	}
+	.hac-tappa,
+	.hac-tappa--sinistra,
+	.hac-tappa--destra {
+		left: 0;
+		width: 100%;
+		padding: 0 0 0 52px;
+		text-align: left;
+	}
+	.hac-tappa--sinistra .hac-tappa__anno,
+	.hac-tappa--destra .hac-tappa__anno {
+		left: 0;
+		right: auto;
+		min-width: 0;
+	}
+	.hac-tappa__scheda {
+		margin-top: 48px;
+	}
+}
